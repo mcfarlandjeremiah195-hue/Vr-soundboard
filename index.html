@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b14">
+<meta name="description" content="VR Soundboard - a phone and Meta Quest browser soundboard">
+<link rel="manifest" href="manifest.webmanifest">
+<title>VR Soundboard</title>
+<style>
+:root{--bg:#090b14;--panel:#121729;--panel2:#19213a;--line:#293451;--text:#f4f6ff;--muted:#a5afc8;--cyan:#54e6ff;--purple:#a98bff;--pink:#ff6db6;--green:#75f0b0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% -10%,#26315d 0,transparent 42%),radial-gradient(ellipse at 100% 0,#352052 0,transparent 35%),var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+header{padding:22px max(18px,calc((100vw - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #ffffff12;background:#090b14aa;backdrop-filter:blur(12px);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),var(--purple));display:grid;place-items:center;color:#080b16;font-size:24px;font-weight:900;box-shadow:0 0 28px #54e6ff35}.brand h1{font-size:18px;letter-spacing:1.5px;margin:0}.brand small{color:var(--muted);display:block;font-size:11px;letter-spacing:2px;margin-top:3px}
+.wrap{max-width:1100px;margin:auto;padding:22px 18px 60px}.hero{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:14px 0 20px}.hero h2{font-size:clamp(27px,5vw,42px);line-height:1.05;margin:0 0 9px}.hero p{color:var(--muted);margin:0;max-width:600px;line-height:1.5}.status{border:1px solid #54e6ff55;color:var(--cyan);background:#54e6ff10;border-radius:999px;padding:9px 13px;font-size:12px;white-space:nowrap}
+.notice{border:1px solid #a98bff55;background:#a98bff12;padding:13px 15px;border-radius:14px;color:#dcd4ff;font-size:13px;line-height:1.5;margin:18px 0}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#11172a;border:1px solid var(--line);border-radius:17px;padding:13px;margin:16px 0}
+button,.filebtn{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 13px;font-weight:650;transition:.15s}
+button:hover,.filebtn:hover{border-color:var(--cyan);transform:translateY(-1px)}button:active{transform:scale(.98)}button.primary{background:linear-gradient(120deg,#4bdcf3,#a98bff);color:#080b16;border:0}button.danger{border-color:#ff6d8a66;color:#ff9caf;background:#ff6d8a12}.filebtn input{display:none}
+.search{flex:1;min-width:140px;background:#090e1d;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font:inherit;outline:none}.search:focus{border-color:var(--cyan)}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0}.control{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px}.control label{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:10px}.control input{width:100%;accent-color:var(--cyan)}
+.categories{display:flex;gap:8px;overflow:auto;padding:5px 0 12px}.cat{white-space:nowrap;border-radius:999px;padding:8px 13px;font-size:13px}.cat.active{background:#54e6ff20;border-color:#54e6ff;color:var(--cyan)}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px}.sectionhead h3{margin:0;font-size:16px}.sectionhead span{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.sound{min-height:120px;position:relative;text-align:left;padding:15px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;background:linear-gradient(145deg,#1a2340,#111729);border:1px solid #34405f;overflow:hidden}.sound:before{content:"";position:absolute;width:100px;height:100px;border-radius:50%;background:var(--glow,#54e6ff);filter:blur(50px);opacity:.13;right:-35px;top:-35px}.sound .emoji{font-size:26px}.sound strong{font-size:14px;position:relative}.sound small{color:var(--muted);font-size:11px;position:relative}.sound .fav{position:absolute;right:10px;top:8px;border:0;background:transparent;padding:4px;color:#8290ad;font-size:18px;z-index:1}.sound .fav.on{color:#ff7bb7}.sound.playing{border-color:var(--cyan);box-shadow:0 0 0 1px #54e6ff55,0 0 25px #54e6ff18}
+.empty{padding:35px;text-align:center;border:1px dashed var(--line);border-radius:15px;color:var(--muted);grid-column:1/-1}
+footer{color:#7985a2;text-align:center;font-size:12px;margin:32px 0 0;line-height:1.6}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.controls{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}.status{white-space:normal}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">♫</div><div><h1>VR SOUNDBOARD</h1><small>QUEST + PHONE COMPANION</small></div></div><div class="status" id="audioStatus">● AUDIO READY</div></header>
+<main class="wrap">
+<section class="hero"><div><h2>Make some noise.<br><span style="color:var(--cyan)">In your game.</span></h2><p>Tap a sound on your phone or in Quest Browser. Phone mode plays through your phone speaker so your Quest microphone can pick it up.</p></div><button class="primary" id="enableAudio">▶ Enable audio</button></section>
+<div class="notice"><b>How game audio works:</b> On a standalone Quest, another app cannot directly inject sound into a different game's microphone. For the phone companion, keep your phone speaker near the Quest microphone and set the game's microphone input normally. In Quest Browser, sounds play locally in the browser; they won't automatically transmit into another game's voice chat.</div>
+<div class="toolbar">
+<input class="search" id="search" placeholder="Search sounds…" aria-label="Search sounds">
+<label class="filebtn">＋ Add sounds<input id="fileInput" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a" multiple></label>
+<button id="stopAll" class="danger">■ Stop all</button>
+<button id="favoritesOnly">☆ Favorites</button>
+</div>
+<div class="controls">
+<div class="control"><label for="volume">Master volume <b id="volumeVal">85%</b></label><input id="volume" type="range" min="0" max="100" value="85"></div>
+<div class="control"><label for="pitch">Pitch <b id="pitchVal">100%</b></label><input id="pitch" type="range" min="50" max="150" value="100"></div>
+<div class="control"><label for="mode">Playback mode <b id="modeVal">Normal</b></label><input id="mode" type="range" min="0" max="2" value="0"></div>
+</div>
+<div class="categories" id="categories"></div>
+<div class="sectionhead"><h3 id="listTitle">Sound library</h3><span id="soundCount"></span></div>
+<div class="grid" id="soundGrid"></div>
+<footer>VR Soundboard • Runs in your browser • Your uploaded sounds stay on this device for this session.<br>Use sounds respectfully and follow each game's voice-chat rules.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let audioCtx=null, master=null, active=[], sounds=[], category="All", favoritesOnly=false, volume=.85, pitch=1, mode=0;
+const builtins=[
+["Air Horn","📣","Memes","horn"],["Bruh","😐","Memes","bruh"],["Vine Boom","💥","Memes","boom"],["Windows Error","🖥️","Memes","error"],["Reverb Hit","🔊","Effects","reverb"],["Laser","⚡","Effects","laser"],["Alarm","🚨","Effects","alarm"],["Laugh","😂","Memes","laugh"],["Boing","🌀","Effects","boing"],["Crowd Cheer","👏","Reactions","cheer"],["Sad Trombone","🎺","Reactions","sad"],["Ghost","👻","Horror","ghost"],["Monster","👹","Horror","monster"],["Heartbeat","❤️","Horror","heart"],["Coin","🪙","Game","coin"],["Level Up","⬆️","Game","level"]
+];
+const cats=["All","Memes","Effects","Reactions","Horror","Game","My sounds"];
+function setupAudio(){if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();master=audioCtx.createGain();master.gain.value=volume;master.connect(audioCtx.destination)}if(audioCtx.state==="suspended")audioCtx.resume();$("audioStatus").textContent="● AUDIO ENABLED"}
+function tone(freq,dur,type="sine",gain=.3,when=0,endFreq=null){setupAudio();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(freq*pitch,audioCtx.currentTime+when);if(endFreq)o.frequency.exponentialRampToValueAtTime(Math.max(1,endFreq*pitch),audioCtx.currentTime+when+dur);g.gain.setValueAtTime(.0001,audioCtx.currentTime+when);g.gain.exponentialRampToValueAtTime(gain,audioCtx.currentTime+when+.015);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+when+dur);o.connect(g);g.connect(master);o.start(audioCtx.currentTime+when);o.stop(audioCtx.currentTime+when+dur+.03);active.push(o);o.onended=()=>active=active.filter(x=>x!==o)}
+function noise(dur,gain=.25,filter=900){setupAudio();let n=Math.floor(audioCtx.sampleRate*dur),b=audioCtx.createBuffer(1,n,audioCtx.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;let s=audioCtx.createBufferSource(),f=audioCtx.createBiquadFilter(),g=audioCtx.createGain();s.buffer=b;f.type="lowpass";f.frequency.value=filter*pitch;g.gain.value=gain;s.connect(f);f.connect(g);g.connect(master);s.start();active.push(s);s.onended=()=>active=active.filter(x=>x!==s)}
+function playBuiltin(id){switch(id){
+case"horn":tone(420,.65,"sawtooth",.45);tone(560,.65,"sawtooth",.35,0.03);break;
+case"bruh":tone(170,.18,"square",.25);tone(125,.45,"sawtooth",.3,.16,75);break;
+case"boom":tone(95,.65,"sine",.8,0,35);noise(.35,.45,180);break;
+case"error":tone(220,.16,"square",.25);tone(165,.25,"square",.25,.2);break;
+case"reverb":tone(180,.7,"sine",.45,0,45);tone(360,.3,"triangle",.2,.05,90);break;
+case"laser":tone(1000,.45,"sawtooth",.25,0,90);break;
+case"alarm":for(let i=0;i<4;i++){tone(880,.22,"square",.2,i*.28);tone(660,.22,"square",.2,i*.28+.14)}break;
+case"laugh":for(let i=0;i<5;i++)tone(360+Math.random()*100,.12,"triangle",.22,i*.16);break;
+case"boing":tone(450,.55,"sine",.4,0,75);break;
+case"cheer":noise(.9,.28,2200);for(let i=0;i<6;i++)tone(500+Math.random()*700,.25,"triangle",.12,i*.12);break;
+case"sad":tone(440,.35,"triangle",.25);tone(370,.4,"triangle",.25,.4);tone(310,.7,"triangle",.25,.85);break;
+case"ghost":tone(600,1.1,"sine",.2,0,180);noise(.5,.12,650);break;
+case"monster":tone(100,.8,"sawtooth",.3,0,42);noise(.45,.2,500);break;
+case"heart":for(let i=0;i<3;i++){tone(75,.12,"sine",.5,i*.5);tone(60,.18,"sine",.4,i*.5+.13)}break;
+case"coin":tone(880,.12,"sine",.25);tone(1320,.3,"sine",.22,.12);break;
+case"level":[523,659,784,1047].forEach((f,i)=>tone(f,.22,"triangle",.22,i*.12));break;
+}}
+function playSound(s){setupAudio();if(s.fileUrl){let a=new Audio(s.fileUrl);a.volume=volume;a.playbackRate=pitch;if(mode===1)a.loop=true;a.play().catch(()=>alert("Couldn't play this audio file."));active.push(a);a.onended=()=>active=active.filter(x=>x!==a)}else playBuiltin(s.id);const el=document.querySelector('[data-id="'+s.uid+'"]');if(el){el.classList.add("playing");setTimeout(()=>el.classList.remove("playing"),650)}}
+function stopAll(){active.forEach(x=>{try{x.pause? (x.pause(),x.currentTime=0):x.stop()}catch(e){}});active=[];document.querySelectorAll(".sound.playing").forEach(x=>x.classList.remove("playing"))}
+function renderCats(){$("categories").innerHTML="";cats.forEach(c=>{let b=document.createElement("button");b.className="cat"+(category===c?" active":"");b.textContent=c;b.onclick=()=>{category=c;render()};$("categories").append(b)})}
+function render(){renderCats();let q=$("search").value.toLowerCase();let list=sounds.filter(s=>(category==="All"||s.cat===category)&&(category!=="My sounds"||s.custom)&&(!favoritesOnly||s.fav)&&((s.name+" "+s.cat).toLowerCase().includes(q)));$("soundCount").textContent=list.length+" sounds";$("listTitle").textContent=favoritesOnly?"Favorites":category==="All"?"Sound library":category;
+let grid=$("soundGrid");grid.innerHTML="";if(!list.length){grid.innerHTML='<div class="empty">No sounds here yet. Add an audio file or choose another category.</div>';return}
+list.forEach(s=>{let b=document.createElement("button");b.className="sound";b.dataset.id=s.uid;b.style.setProperty("--glow",s.custom?"#a98bff":"#54e6ff");let fav=document.createElement("span");fav.className="fav"+(s.fav?" on":"");fav.textContent=s.fav?"★":"☆";fav.onclick=e=>{e.stopPropagation();s.fav=!s.fav;render()};let emoji=document.createElement("span");emoji.className="emoji";emoji.textContent=s.emoji;let name=document.createElement("strong");name.textContent=s.name;let sub=document.createElement("small");sub.textContent=s.custom?"CUSTOM AUDIO • TAP TO PLAY":s.cat.toUpperCase()+" • TAP TO PLAY";b.append(fav,emoji,name,sub);b.onclick=()=>playSound(s);grid.append(b)})}
+}
+builtins.forEach((x,i)=>sounds.push({name:x[0],emoji:x[1],cat:x[2],id:x[3],uid:"b"+i,fav:false}));
+$("enableAudio").onclick=()=>{setupAudio();$("enableAudio").textContent="✓ Audio enabled"};
+$("stopAll").onclick=stopAll;$("search").oninput=render;
+$("favoritesOnly").onclick=()=>{favoritesOnly=!favoritesOnly;$("favoritesOnly").textContent=favoritesOnly?"★ Show all":"☆ Favorites";render()};
+$("volume").oninput=e=>{volume=e.target.value/100;$("volumeVal").textContent=e.target.value+"%";if(master)master.gain.value=volume};
+$("pitch").oninput=e=>{pitch=e.target.value/100;$("pitchVal").textContent=e.target.value+"%"};
+$("mode").oninput=e=>{mode=+e.target.value;$("modeVal").textContent=["Normal","Loop","Extra loud"][mode];};
+$("fileInput").onchange=e=>{[...e.target.files].forEach(f=>{let url=URL.createObjectURL(f);sounds.push({name:f.name.replace(/\.[^.]+$/,""),emoji:"🎵",cat:"My sounds",uid:"c"+Math.random().toString(36).slice(2),custom:true,fileUrl:url,fav:false})});category="My sounds";render();e.target.value=""};
+render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>

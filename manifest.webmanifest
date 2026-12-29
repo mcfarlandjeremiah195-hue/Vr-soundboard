@@ -1,0 +1,10 @@
+{
+  "name": "VR Soundboard",
+  "short_name": "VR Soundboard",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090b14",
+  "theme_color": "#090b14",
+  "description": "Soundboard for phone and Meta Quest browser",
+  "icons": []
+}
